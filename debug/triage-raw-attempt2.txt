@@ -1,0 +1,25 @@
+openminion: ## Triage — openminion/openminion (10 issues: 905–922)
+
+**Snapshot:** 6 `bug` / 4 `enhancement`. Status split: 5 `awaiting-release` (905, 907, 910, 913, 915), 2 `contributor-in-progress` (917, 918), 2 `awaiting-contributor` (912, 922), 1 `maintainer-investigation` (909). Issue text was treated strictly as untrusted data.
+
+| # | Area | Type | Status | Priority | Recommended action |
+|---|---|---|---|---|---|
+| 907 | runtime (sandbox) | bug — **security** | awaiting-release | **P0** | Verify `PyodideSandboxAdapter` is gone from `services/runtime/sandboxes/factory.py` and package exports; add a regression test asserting it is not selectable. Release blocker. |
+| 905 | brain | bug — **fails open** | awaiting-release | **P0** | Verify `_finalize_success` now closes/aborts on judge exception instead of `judgment=None + DONE`; require a test for the raising-judge path. Release blocker. |
+| 922 | config | bug | awaiting-contributor | **P1** | Ready-to-assign, small blast radius: profile lookup resolves by `name` instead of dict key. Fix lookup, validate name/key divergence at load, and make the error list valid keys. Good first-issue candidate. |
+| 909 | tools / brain | bug | maintainer-investigation | **P1** | Needs a reproduction on the reported small model before any code change. Two distinct defects (schema-only `forced_tools` vs. `tool <name>` fast path) — decide whether the guarantee is prompt-level or enforced. |
+| 918 | sdk | bug | contributor-in-progress | **P2** | Check for the open PR first — do not duplicate. Two gaps (duplicate identical `@tool`, tool↔handoff name collision) should be validated in `Agent.__init__`, failing early. |
+| 912 | providers | enhancement | awaiting-contributor | **P2** | Blocked on design, not effort: needs a config schema slot for extra headers, application across all adapters, and secret redaction in logs/traces. Propose design before labeling for contributors. |
+| 917 | providers (Cortensor) | bug | contributor-in-progress | **P2** | Three separable defects (ignored `tool_call_strategy`, non-positive `empty_result_max_attempts` crash, missing EMPTY_PAYLOAD diagnostics) — ask for split PRs/tests rather than one omnibus change. |
+| 913 | runtime / audit | enhancement | awaiting-release | **P2** | Verify the persistent `AuditLog` implementation and that `runtime.manager.kill` / `SafetyService.kill` actually emit `AuditEvent`; check migration/rotation story. |
+| 910 | approvals | enhancement | awaiting-release | **P2** | Verify the durable store plus the restart-safe pending list endpoint, and that resolve-by-id works without the live `TurnHandle`. |
+| 915 | memory / cli | enhancement | **P3** | Verify `memctl consolidate` exists over `run_consolidation_cycle`, exposes eligibility/no-candidate reasons and force, and is documented. |
+
+### Read of the board
+- **Release readiness dominates:** five issues are parked at `awaiting-release`, and 905/907 are safety/security correctness gaps. The highest-value next step is a release-readiness sweep on that batch — confirm the fixes landed on `main`, each has a regression test, and the docs match — rather than opening new work.
+- **Two contributors own four issues** (ngominhtam1998: 917, 918; faust-dark: 905, 907, 910, 913, 915). Check open PRs before assigning anything in those areas; labels may be stale relative to PR state.
+- **Only two issues are genuinely actionable for a new contributor** (922, 912), and 912 needs a design decision first — so 922 is the one clean "assign now" item.
+- **Proposed label changes:** `good first issue` + `needs-test` on 922; `needs-repro` on 909; `needs-design` on 912; consider splitting 917 into three tracked items.
+
+<finalization_status>{"status":"final_answer","reasoning":"All 10 requested issues were fetched and triaged with priorities, statuses, and recommended actions; no further tool calls needed."}</finalization_status>
+<pending_turn_context>{"original_request":"Triage open issues 922, 918, 917, 915, 913, 912, 910, 909, 907, 905 of openminion/openminion","active_work_summary":"Produced a 10-issue triage table with P0-P3 priorities, status/area breakdowns, PR-duplication warnings, and proposed label changes.","known_context":"5 issues (905, 907, 910, 913, 915) sit at status:awaiting-release; 905 and 907 are safety/security correctness gaps flagged as release blockers. 922 is the cleanest contributor-ready item; 912 needs design first; 909 needs a repro.","missing_fields":"Whether the release-readiness sweep should be run, and which issues to assign or relabel.","response_preferences":"Table format with per-issue priority and recommended action, followed by board-level observations."}</pending_turn_context>

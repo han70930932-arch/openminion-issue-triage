@@ -1,0 +1,1 @@
+openminion: I could not safely update the task conditions. Please restate the current task and its required conditions.
